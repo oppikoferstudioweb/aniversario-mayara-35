@@ -18,6 +18,25 @@ var CONFIG_ALERTAS = {
   spreadsheetId: '16Y3JzsvLf6K7vG6aHzBZU_Vaxkx83Ewu71SExhomzeY'
 };
 
+/**
+ * FUNÇÃO DE TESTE RÁPIDO (Deixada no topo para você poder clicar direto em "Executar")
+ */
+function testarAlertas() {
+  var ss = obterPlanilha();
+  var rsvpSheet = getSheetByNames(ss, ['RSVP']);
+  var now = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm');
+  var resumo = calcularResumoConfirmados(rsvpSheet);
+
+  enviarAlertas({
+    name: 'Teste do Wallace',
+    attendance: 'sim',
+    adults: 2,
+    children: 1,
+    companions: 'Ana e Pedro',
+    message: 'Mal podemos esperar para comemorar os 35 da Mayara!'
+  }, now, resumo);
+}
+
 function obterPlanilha() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss && CONFIG_ALERTAS.spreadsheetId) {
@@ -30,6 +49,8 @@ function obterPlanilha() {
 }
 
 function getSheetByNames(ss, candidates) {
+  if (!ss) ss = obterPlanilha();
+  if (!candidates || !candidates.length) return null;
   var sheets = ss.getSheets();
   for (var i = 0; i < sheets.length; i++) {
     var name = sheets[i].getName().toLowerCase();
@@ -195,23 +216,4 @@ function doGet(e) {
   return ContentService
     .createTextOutput(JSON.stringify({ messages: messages }))
     .setMimeType(ContentService.MimeType.JSON);
-}
-
-/**
- * FUNÇÃO DE TESTE RÁPIDO (Execute no editor do Apps Script para testar o alerta no Gmail)
- */
-function testarAlertas() {
-  var ss = obterPlanilha();
-  var rsvpSheet = getSheetByNames(ss, ['RSVP']);
-  var now = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm');
-  var resumo = calcularResumoConfirmados(rsvpSheet);
-
-  enviarAlertas({
-    name: 'Teste do Wallace',
-    attendance: 'sim',
-    adults: 2,
-    children: 1,
-    companions: 'Ana e Pedro',
-    message: 'Mal podemos esperar para comemorar os 35 da Mayara!'
-  }, now, resumo);
 }
