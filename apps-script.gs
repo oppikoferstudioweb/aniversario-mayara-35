@@ -12,8 +12,22 @@
  */
 
 var CONFIG_ALERTAS = {
-  emailDestino: 'wallas.oppikofer@gmail.com'
+  emailDestino: 'wallas.oppikofer@gmail.com',
+  // Opcional: só preencha se o script NÃO tiver sido aberto de dentro da planilha (Extensões > Apps Script).
+  // É o código que fica na URL da planilha entre /d/ e /edit
+  spreadsheetId: ''
 };
+
+function obterPlanilha() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss && CONFIG_ALERTAS.spreadsheetId) {
+    ss = SpreadsheetApp.openById(String(CONFIG_ALERTAS.spreadsheetId).trim());
+  }
+  if (!ss) {
+    throw new Error('Planilha não encontrada. Abra o Apps Script por dentro da planilha (Extensões > Apps Script) ou preencha spreadsheetId em CONFIG_ALERTAS.');
+  }
+  return ss;
+}
 
 function getSheetByNames(ss, candidates) {
   var sheets = ss.getSheets();
@@ -115,7 +129,7 @@ function enviarAlertas(payload, nowStr, resumo) {
 }
 
 function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = obterPlanilha();
   var data = JSON.parse(e.postData.contents);
   var now = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm');
 
@@ -160,7 +174,7 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = obterPlanilha();
   var muralSheet = getSheetByNames(ss, ['recados', 'mural']);
   var messages = [];
 
@@ -187,7 +201,7 @@ function doGet(e) {
  * FUNÇÃO DE TESTE RÁPIDO (Execute no editor do Apps Script para testar o alerta no Gmail)
  */
 function testarAlertas() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = obterPlanilha();
   var rsvpSheet = getSheetByNames(ss, ['RSVP']);
   var now = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm');
   var resumo = calcularResumoConfirmados(rsvpSheet);
