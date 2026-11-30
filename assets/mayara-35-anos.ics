@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mayara35//ConviteDigital//PT-BR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mayara-35-20261219@convite
+DTSTAMP:20261130T120000Z
+DTSTART:20261219T220000Z
+DTEND:20261220T023000Z
+SUMMARY:Mayara · 35 Anos (Local Surpresa)
+LOCATION:Jullia Pizzaria - Rua Francisca Júlia, 465 - Santana, São Paulo - SP
+DESCRIPTION:Comemoração dos 35 anos da Mayara! Psiu: o local é surpresa. Reserva em nome de Wallace.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Amanhã é a comemoração dos 35 anos da Mayara às 19h00!
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Em 2 horas: Mayara · 35 Anos na Jullia Pizzaria!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
