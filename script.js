@@ -170,29 +170,46 @@ function initVenueAndCalendar() {
     });
   }
 
-  // Google Agenda
+  // Google Agenda & Agenda do Celular
   const gCal = document.getElementById('linkGoogleCalendar');
-  if (gCal) {
-    const title = encodeURIComponent('Aniversário Mayara · 35 Anos (Surpresa)');
-    const details = encodeURIComponent(
-      'Comemoração surpresa dos 35 anos da Mayara! Lembrete: ela ainda não sabe o local. Serviço à la carte, reserva em nome de Wallace.'
-    );
-    const location = encodeURIComponent(`${EVENT_CONFIG.venueName}, ${EVENT_CONFIG.venueAddress}`);
-    const queryParams = `action=TEMPLATE&text=${title}&dates=20261219T220000Z/20261220T023000Z&details=${details}&location=${location}`;
-    const webUrl = `https://calendar.google.com/calendar/render?${queryParams}`;
+  const icsBtn = document.getElementById('downloadIcsBtn');
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
 
-    const isAndroid = /Android/i.test(navigator.userAgent);
+  const title = 'Mayara · 35 Anos (Local Surpresa)';
+  const details = 'Comemoração dos 35 anos da Mayara! Psiu: o local é surpresa. Reserva em nome de Wallace.';
+  const location = `${EVENT_CONFIG.venueName}, ${EVENT_CONFIG.venueAddress}`;
+
+  const titleEnc = encodeURIComponent(title);
+  const detailsEnc = encodeURIComponent(details);
+  const locationEnc = encodeURIComponent(location);
+
+  const queryParams = `action=TEMPLATE&text=${titleEnc}&dates=20261219T220000Z/20261220T023000Z&details=${detailsEnc}&location=${locationEnc}`;
+  const webUrl = `https://calendar.google.com/calendar/render?${queryParams}`;
+
+  if (gCal) {
     if (isAndroid) {
-      // Dispara o app nativo do Google Calendar no Android via Intent, sem abrir aba em branco
+      // No Android, tenta abrir direto o criador de eventos do app de calendário nativo via Intent do Android
+      const startMs = new Date(EVENT_CONFIG.eventDateISO).getTime();
+      const endMs = new Date(EVENT_CONFIG.eventEndISO).getTime();
       gCal.removeAttribute('target');
-      gCal.href = `intent://calendar.google.com/calendar/render?${queryParams}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(webUrl)};end;`;
+      gCal.href = `intent://content/com.android.calendar/events#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;S.title=${titleEnc};S.description=${detailsEnc};S.eventLocation=${locationEnc};l.beginTime=${startMs};l.endTime=${endMs};S.browser_fallback_url=${encodeURIComponent(webUrl)};end;`;
     } else {
       gCal.href = webUrl;
     }
   }
 
-  // Feedback ao tocar em Calendário iPhone / Outlook (arquivo estático assets/mayara-35-anos.ics abre o app nativo no celular)
-  const icsBtn = document.getElementById('downloadIcsBtn');
+  // Ajusta rótulos dos botões de calendário de acordo com o aparelho
+  if (icsBtn) {
+    if (isApple) {
+      icsBtn.textContent = 'Calendário do iPhone';
+      icsBtn.classList.add('is-preferred');
+    } else if (isAndroid) {
+      icsBtn.textContent = 'Salvar no Celular (.ics)';
+    }
+  }
+
+  // Feedback ao tocar no botão de calendário
   if (icsBtn) {
     icsBtn.addEventListener('click', () => {
       showToast('Abrindo seu calendário...');
