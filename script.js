@@ -178,7 +178,17 @@ function initVenueAndCalendar() {
       'Comemoração surpresa dos 35 anos da Mayara! Lembrete: ela ainda não sabe o local. Serviço à la carte, reserva em nome de Wallace.'
     );
     const location = encodeURIComponent(`${EVENT_CONFIG.venueName}, ${EVENT_CONFIG.venueAddress}`);
-    gCal.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261219T220000Z/20261220T023000Z&details=${details}&location=${location}`;
+    const queryParams = `action=TEMPLATE&text=${title}&dates=20261219T220000Z/20261220T023000Z&details=${details}&location=${location}`;
+    const webUrl = `https://calendar.google.com/calendar/render?${queryParams}`;
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      // Dispara o app nativo do Google Calendar no Android via Intent, sem abrir aba em branco
+      gCal.removeAttribute('target');
+      gCal.href = `intent://calendar.google.com/calendar/render?${queryParams}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(webUrl)};end;`;
+    } else {
+      gCal.href = webUrl;
+    }
   }
 
   // Feedback ao tocar em Calendário iPhone / Outlook (arquivo estático assets/mayara-35-anos.ics abre o app nativo no celular)
