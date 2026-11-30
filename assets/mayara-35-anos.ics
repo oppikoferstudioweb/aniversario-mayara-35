@@ -8,7 +8,7 @@ DTSTAMP:20261130T120000Z
 DTSTART:20261219T220000Z
 DTEND:20261220T023000Z
 SUMMARY:Mayara · 35 Anos (Local Surpresa)
-LOCATION:Jullia Pizzaria - Rua Francisca Júlia, 465 - Santana, São Paulo - SP
+LOCATION:Jullia Pizzaria - Village de France - Rua Soror Angélica, 67 - Vila Ester, São Paulo - SP
 DESCRIPTION:Comemoração dos 35 anos da Mayara! Psiu: o local é surpresa. Reserva em nome de Wallace.
 BEGIN:VALARM
 TRIGGER:-P1D
@@ -18,7 +18,7 @@ END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Em 2 horas: Mayara · 35 Anos na Jullia Pizzaria!
+DESCRIPTION:Em 2 horas: Mayara · 35 Anos na Jullia Pizzaria - Village de France!
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -32,9 +32,9 @@
 
 ## 3. Dados Confirmados do Evento & Local
 
-- **Local:** **Jullia Pizzaria** (`@julliapizzaria`)
-- **Endereço:** Rua Francisca Júlia, 465 – Santana, São Paulo – SP | CEP 02403-011
-- **Telefone da casa:** (11) 2959-5077
+- **Local:** **Jullia Pizzaria — Village de France** (`@julliapizzaria`)
+- **Endereço:** Rua Soror Angélica, 67 – Vila Ester, São Paulo – SP | CEP 02452-060
+- **Telefone da casa:** (11) 2959-5077 / (11) 91000-0606
 - **Reservas oficiais:** `jullia.com.br/reserva`
 - **Horário de funcionamento (sábados):** 18h à 00h
 - **Horário do encontro:** **19h** *(a confirmar após reserva)*

@@ -9,10 +9,10 @@ const EVENT_CONFIG = {
   eventEndISO: '2026-12-19T23:30:00-03:00',
   rsvpDeadline: '08/12/2026',
 
-  // Dados do local (fácil de trocar se mudar para a outra unidade hoje)
-  venueName: 'Jullia Pizzaria',
-  venueAddress: 'Rua Francisca Júlia, 465 · Santana, São Paulo – SP · CEP 02403-011',
-  venueMapsQuery: 'Jullia Pizzaria Rua Francisca Júlia 465 Santana São Paulo SP',
+  // Dados do local — Unidade Village de France
+  venueName: 'Jullia Pizzaria · Village de France',
+  venueAddress: 'Rua Soror Angélica, 67 · Vila Ester, São Paulo – SP · CEP 02452-060',
+  venueMapsQuery: 'Jullia Pizzaria Village de France Rua Soror Angélica 67 Vila Ester São Paulo SP',
 
   // WhatsApp do Wallace
   wallaceWhatsApp: '5511958464615',
