@@ -12,10 +12,10 @@
  */
 
 var CONFIG_ALERTAS = {
-  emailDestino: 'wallas.oppikofer@gmail.com',
+  emailDestino: 'wallaceoppikofer@gmail.com',
   // Opcional: só preencha se o script NÃO tiver sido aberto de dentro da planilha (Extensões > Apps Script).
   // É o código que fica na URL da planilha entre /d/ e /edit
-  spreadsheetId: ''
+  spreadsheetId: '16Y3JzsvLf6K7vG6aHzBZU_Vaxkx83Ewu71SExhomzeY'
 };
 
 function obterPlanilha() {
