@@ -27,6 +27,10 @@ function testarAlertas() {
   var now = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm');
   var resumo = calcularResumoConfirmados(rsvpSheet);
 
+  Logger.log('Planilha encontrada: ' + ss.getName());
+  Logger.log('Destino configurado: ' + (CONFIG_ALERTAS.emailDestino || Session.getActiveUser().getEmail()));
+  Logger.log('Cota diaria restante de e-mails: ' + MailApp.getRemainingDailyQuota());
+
   enviarAlertas({
     name: 'Teste do Wallace',
     attendance: 'sim',
@@ -34,7 +38,9 @@ function testarAlertas() {
     children: 1,
     companions: 'Ana e Pedro',
     message: 'Mal podemos esperar para comemorar os 35 da Mayara!'
-  }, now, resumo);
+  }, now, resumo, true);
+
+  Logger.log('E-mail disparado com sucesso!');
 }
 
 function obterPlanilha() {
@@ -80,7 +86,7 @@ function calcularResumoConfirmados(rsvpSheet) {
   return resumo;
 }
 
-function enviarAlertas(payload, nowStr, resumo) {
+function enviarAlertas(payload, nowStr, resumo, throwOnError) {
   var confirmado = payload.attendance === 'sim';
   var nome = String(payload.name || 'Convidado').trim();
   var adultos = Number(payload.adults) || 0;
@@ -143,9 +149,12 @@ function enviarAlertas(payload, nowStr, resumo) {
         body: mensagemTexto,
         htmlBody: htmlBody
       });
+    } else if (throwOnError) {
+      throw new Error('Nenhum e-mail de destino encontrado.');
     }
   } catch (errMail) {
     Logger.log('Erro ao enviar e-mail: ' + errMail);
+    if (throwOnError) throw errMail;
   }
 }
 
