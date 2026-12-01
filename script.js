@@ -205,7 +205,7 @@ function initVenueAndCalendar() {
       icsBtn.textContent = 'Calendário do iPhone';
       icsBtn.classList.add('is-preferred');
     } else if (isAndroid) {
-      icsBtn.textContent = 'Salvar no Celular (.ics)';
+      icsBtn.textContent = 'Salvar no Celular';
     }
   }
 
