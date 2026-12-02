@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#263B30" />
+
+  <title>Mayara · 35 Anos — Cápsula de Carinho</title>
+  <meta name="description" content="Uma surpresa preparada com muito carinho para celebrar os 35 anos da Mayara." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Mayara · 35 Anos — Uma Surpresa Especial" />
+  <meta property="og:description" content="As palavras de quem ama estar na sua vida. Toque para abrir seu presente." />
+  <meta property="og:image" content="https://mayara35.vercel.app/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon M·35 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23263B30'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23F7F4EE' font-family='Georgia, serif' font-size='26' font-style='italic'%3EM35%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --bg-soft: #EFEAE0;
+      --paper: #FFFFFF;
+      --forest: #263B30;
+      --forest-deep: #1B2C23;
+      --sage: #5F7A6A;
+      --sage-light: #DCE5DF;
+      --gold: #B8935A;
+      --ink: #1E2421;
+      --muted: #5C6560;
+      --border: rgba(38, 59, 48, 0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Textura sutil de papel fine-art */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(38, 59, 48, 0.7) 0.6px, transparent 0.6px);
+      background-size: 16px 16px;
+    }
+
+    /* ==================== TELA DE ABERTURA (ENVELOPE SURPRESA) ==================== */
+    .gift-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at 50% 35%, #2E483B 0%, var(--forest-deep) 78%);
+      color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+    .gift-cover.is-opened {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-ring {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 1.75rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-ring svg {
+      width: 100%;
+      height: 100%;
+    }
+    .cover-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #D7C29E;
+      margin-bottom: 0.85rem;
+    }
+    .cover-title {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.12;
+      max-width: 16ch;
+      margin-bottom: 1rem;
+    }
+    .cover-title em {
+      font-style: italic;
+      color: #E3CFA9;
+    }
+    .cover-sub {
+      font-size: 0.9rem;
+      color: rgba(247, 244, 238, 0.78);
+      max-width: 34ch;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+    }
+    .btn-open-gift {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 207, 169, 0.45);
+      background: rgba(247, 244, 238, 0.96);
+      color: var(--forest-deep);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .btn-open-gift:hover { transform: translateY(-2px); background: #FFFFFF; }
+    .btn-open-gift:active { transform: scale(0.97); }
+    .cover-sound-hint {
+      margin-top: 1.15rem;
+      font-size: 0.74rem;
+      color: rgba(247, 244, 238, 0.55);
+    }
+
+    /* ==================== LAYOUT PRINCIPAL ==================== */
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.35rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero { padding: 5.5rem 0 4.5rem; }
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 9vw, 4.9rem);
+      font-weight: 400;
+      line-height: 0.98;
+      color: var(--forest);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--sage);
+      font-size: 0.68em;
+      margin-top: 0.25rem;
+    }
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--forest);
+      color: var(--bg);
+      box-shadow: 0 12px 26px rgba(38, 59, 48, 0.2);
+    }
+    .btn-primary:hover { background: var(--forest-deep); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--forest);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: #FFFFFF; border-color: var(--sage); }
+
+    /* Retrato em Arco */
+    .portrait-wrap {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .portrait-arch {
+      border-radius: 180px 180px 26px 26px;
+      padding: 10px;
+      border: 1px solid rgba(184, 147, 90, 0.45);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 24px 50px rgba(38, 59, 48, 0.12);
+    }
+    .portrait-arch img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 170px 170px 18px 18px;
+      display: block;
+    }
+    .portrait-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--forest);
+      color: var(--bg);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(27, 44, 35, 0.25);
+    }
+
+    /* Carta do Wallace */
+    .dedication-section {
+      padding: 2rem 0 3rem;
+    }
+    .dedication-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: 0 16px 40px rgba(38, 59, 48, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .dedication-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--forest), var(--gold), var(--sage));
+    }
+    .dedication-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 500;
+      color: var(--forest);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .dedication-text {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+    .dedication-text p + p { margin-top: 0.85rem; }
+    .dedication-sign {
+      margin-top: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--forest);
+    }
+    .dedication-sign::before {
+      content: '';
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* Mural de Cartinhas */
+    .letters-section {
+      padding: 2rem 0 5rem;
+    }
+    .letters-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-weight: 400;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    .view-toggle {
+      display: inline-flex;
+      padding: 4px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-btn.is-active {
+      background: var(--forest);
+      color: var(--bg);
+    }
+
+    /* Grade de Cartas */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .letters-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    }
+    .letter-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+      box-shadow: 0 10px 30px rgba(38, 59, 48, 0.045);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .letter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(38, 59, 48, 0.08);
+    }
+    .letter-quote-mark {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      line-height: 0.7;
+      color: var(--gold);
+      opacity: 0.65;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .letter-body {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .letter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(38, 59, 48, 0.08);
+      font-size: 0.8rem;
+    }
+    .letter-author {
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .letter-date {
+      color: var(--sage);
+      font-size: 0.74rem;
+    }
+
+    /* Modo Carta a Carta (Single Focus) */
+    .single-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .single-card {
+      background: var(--paper);
+      border: 1px solid rgba(184, 147, 90, 0.35);
+      border-radius: 28px;
+      padding: clamp(2rem, 5vw, 3.25rem);
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(38, 59, 48, 0.08);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .single-card .letter-body {
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+    }
+    .single-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .single-counter {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* ==================== MODO CINEMA / HOMENAGEM ==================== */
+    .cinema-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: radial-gradient(circle at 50% 30%, #2C4639 0%, #14221B 82%);
+      color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .cinema-overlay.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .cinema-top {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .cinema-progress-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(247, 244, 238, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cinema-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #E3CFA9;
+      transition: width 0.25s linear;
+    }
+    .cinema-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--bg);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cinema-stage {
+      max-width: 720px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+      animation: cinemaFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes cinemaFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cinema-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid rgba(227, 207, 169, 0.65);
+      margin: 0 auto 1.4rem;
+      display: block;
+    }
+    .cinema-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: #E3CFA9;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .cinema-quote {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 4.8vw, 2.65rem);
+      font-weight: 400;
+      line-height: 1.32;
+      color: #F7F4EE;
+      margin-bottom: 1.5rem;
+    }
+    .cinema-author {
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      color: #D7C29E;
+      font-weight: 500;
+    }
+    .cinema-controls {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .cinema-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 244, 238, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cinema-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Player Flutuante de Música */
+    .music-pill {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(38, 59, 48, 0.18);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: var(--forest);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(38, 59, 48, 0.14);
+    }
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .music-pill.is-playing .music-dot {
+      background: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Rodapé */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0 4.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      color: var(--forest);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .btn-print-subtle {
+      margin-top: 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--sage);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .btn-print-subtle:hover { color: var(--forest); border-color: var(--forest); }
+
+    /* Impressão / Guardar Lembrança */
+    @page { size: A4 portrait; margin: 14mm; }
+    @media print {
+      .gift-cover, .cinema-overlay, .music-pill, .hero-actions, .view-toggle, .single-nav, .btn-print-subtle, .paper-grain {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; }
+      .letter-card, .dedication-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 1. CAPA DE ABERTURA SURPRESA -->
+  <div class="gift-cover" id="giftCover">
+    <div class="cover-ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#E3CFA9" stroke-opacity="0.55" stroke-width="1.2" />
+        <text x="60" y="55" text-anchor="middle" fill="#F7F4EE" font-family="Cormorant Garamond, Georgia, serif" font-size="34">M</text>
+        <text x="60" y="79" text-anchor="middle" fill="#E3CFA9" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="3">35 ANOS</text>
+      </svg>
+    </div>
+    <span class="cover-eyebrow">19 · Dezembro · 2026</span>
+    <h1 class="cover-title">Uma surpresa guardada para você, <em>Mayara.</em></h1>
+    <p class="cover-sub">
+      As pessoas que amam fazer parte da sua história deixaram palavras especiais para celebrar os seus 35 anos.
+    </p>
+    <button type="button" class="btn-open-gift" id="openGiftBtn">
+      <span>Abrir meu presente</span>
+      <span>✦</span>
+    </button>
+    <span class="cover-sound-hint">Ative o som do celular para a experiência completa</span>
+  </div>
+
+  <!-- 2. CONTEÚDO DA CÁPSULA -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Cápsula dos 35 Anos</span>
+          <h1 class="hero-title">
+            Mayara
+            <em>35 anos de muita Gratidão</em>
+          </h1>
+          <p class="hero-lead">
+            Cada palavra abaixo foi escrita em segredo por quem torce pela sua felicidade e quis eternizar este novo ciclo ao seu lado.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="startCinemaBtn">
+              <span>▶ Assistir Homenagem</span>
+            </button>
+            <a href="#cartinhas" class="btn btn-ghost">Ler todas as cartinhas</a>
+          </div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-arch">
+            <img src="assets/629edd0f-3f26-42e1-be33-ea6aa527a34a.jpg" alt="Mayara sorrindo" />
+          </div>
+          <span class="portrait-badge">19 de Dezembro · 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta de Abertura -->
+    <section class="dedication-section">
+      <div class="container">
+        <div class="dedication-card">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Para você guardar sempre</span>
+          <h2 class="dedication-title">Todo mundo guardou um segredo para hoje.</h2>
+          <div class="dedication-text">
+            <p>
+              Você sabia que íamos comemorar, mas não imaginava o quanto cada pessoa dessa mesa preparou essa noite com carinho — e deixou aqui um pedacinho do que sente por você.
+            </p>
+            <p>
+              Sempre que quiser lembrar o quanto é amada, abra esta página e releia essas palavras. Feliz 35 anos, meu amor!
+            </p>
+          </div>
+          <div class="dedication-sign">Com todo carinho, Wallace</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mural de Cartinhas -->
+    <section class="letters-section" id="cartinhas">
+      <div class="container">
+        <div class="letters-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> <span id="lettersCountLabel">Carregando cartinhas...</span></span>
+            <h2 class="section-title">Cartinhas de carinho</h2>
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Modo de leitura">
+            <button type="button" class="view-btn is-active" id="btnViewGrid" onclick="setReadingMode('grid')">Todas</button>
+            <button type="button" class="view-btn" id="btnViewSingle" onclick="setReadingMode('single')">Uma por vez</button>
+          </div>
+        </div>
+
+        <!-- Modo Grade -->
+        <div class="letters-grid" id="lettersGrid"></div>
+
+        <!-- Modo Carta a Carta -->
+        <div class="single-stage" id="singleStage" hidden>
+          <article class="single-card" id="singleCard"></article>
+          <div class="single-nav">
+            <button type="button" class="btn btn-ghost" onclick="stepSingle(-1)">← Anterior</button>
+            <span class="single-counter" id="singleCounter">1 / 1</span>
+            <button type="button" class="btn btn-primary" onclick="stepSingle(1)">Próxima →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="footer-brand">Mayara · 35 Anos</span>
+      <p>Celebrado em 19 de Dezembro de 2026 · Guardado para sempre.</p>
+      <button type="button" class="btn-print-subtle" onclick="window.print()">Salvar / Imprimir Lembrança</button>
+    </div>
+  </footer>
+
+  <!-- 3. MODO CINEMA / HOMENAGEM AUTOMÁTICA -->
+  <div class="cinema-overlay" id="cinemaOverlay" aria-hidden="true">
+    <div class="cinema-top">
+      <div class="cinema-progress-track">
+        <div class="cinema-progress-fill" id="cinemaProgress"></div>
+      </div>
+      <button type="button" class="cinema-close" id="closeCinemaBtn" aria-label="Fechar homenagem">✕</button>
+    </div>
+
+    <div class="cinema-stage" id="cinemaStage"></div>
+
+    <div class="cinema-controls">
+      <button type="button" class="cinema-btn" onclick="stepCinema(-1)">← Anterior</button>
+      <button type="button" class="cinema-btn" id="cinemaPauseBtn" onclick="toggleCinemaPause()">Pausar</button>
+      <button type="button" class="cinema-btn" onclick="stepCinema(1)">Próxima →</button>
+    </div>
+  </div>
+
+  <!-- Player de Música -->
+  <audio id="bgAudio" preload="metadata" loop>
+    <source src="assets/viva-la-vida.mp3" type="audio/mpeg" />
+  </audio>
+  <button type="button" class="music-pill" id="musicPill" aria-label="Tocar ou pausar Viva la Vida">
+    <span class="music-dot"></span>
+    <span id="musicLabel">Viva la Vida</span>
+  </button>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz412l8Dva4NLb4bbpfUG9GH5gKZEjzDr3a66zlQSUgCqmZ3MyYhJdbMXulaG0Io9Ka/exec';
+
+    const FALLBACK_MESSAGES = [
+      {
+        name: 'Wallace',
+        message: '35 anos da mulher que transforma meus dias em muita paz e alegria. Obrigado a cada um que veio celebrar essa surpresa com a gente!',
+        date: 'Anfitrião'
+      }
+    ];
+
+    let allLetters = [];
+    let singleIndex = 0;
+    let cinemaSlides = [];
+    let cinemaIndex = 0;
+    let cinemaTimer = null;
+    let cinemaPaused = false;
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str || '');
+      return div.innerHTML;
+    }
+
+    function formatDate(raw) {
+      if (!raw) return 'Dezembro · 2026';
+      const str = String(raw).trim();
+      if (/^\d{2}\/\d{2}$/.test(str) || str === 'Anfitrião') return str;
+      const cleaned = str.replace(/\s*\(.*\)$/, '');
+      const parsed = new Date(cleaned);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      }
+      return str.slice(0, 12);
+    }
+
+    /* ==================== ÁUDIO ==================== */
+    const bgAudio = document.getElementById('bgAudio');
+    const musicPill = document.getElementById('musicPill');
+    const musicLabel = document.getElementById('musicLabel');
+
+    function playAudioSmooth() {
+      if (!bgAudio) return;
+      bgAudio.volume = 0.35;
+      bgAudio.play().then(() => {
+        musicPill.classList.add('is-playing');
+        musicLabel.textContent = 'Tocando · Viva la Vida';
+      }).catch(() => {});
+    }
+
+    function toggleAudio() {
+      if (!bgAudio) return;
+      if (bgAudio.paused) {
+        playAudioSmooth();
+      } else {
+        bgAudio.pause();
+        musicPill.classList.remove('is-playing');
+        musicLabel.textContent = 'Tocar · Viva la Vida';
+      }
+    }
+
+    musicPill.addEventListener('click', toggleAudio);
+
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
+      document.getElementById('giftCover').classList.add('is-opened');
+      playAudioSmooth();
+    });
+
+    /* ==================== CARREGAR RECADOS DA PLANILHA ==================== */
+    async function loadLetters() {
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=mural`);
+        const data = await res.json();
+        if (Array.isArray(data.messages) && data.messages.length > 0) {
+          allLetters = data.messages.filter(m => m && m.message && String(m.message).trim().length > 0);
+        }
+      } catch (e) {
+        allLetters = [];
+      }
+
+      if (allLetters.length === 0) {
+        allLetters = [...FALLBACK_MESSAGES];
+      }
+
+      const countEl = document.getElementById('lettersCountLabel');
+      if (countEl) {
+        countEl.textContent = allLetters.length === 1
+          ? '1 cartinha de carinho'
+          : `${allLetters.length} cartinhas de carinho`;
+      }
+
+      renderGrid();
+      renderSingle();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('lettersGrid');
+      if (!grid) return;
+      grid.innerHTML = allLetters.map(item => `
+        <article class="letter-card">
+          <div>
+            <span class="letter-quote-mark" aria-hidden="true">“</span>
+            <p class="letter-body">${escapeHtml(item.message)}</p>
+          </div>
+          <div class="letter-footer">
+            <span class="letter-author">${escapeHtml(item.name)}</span>
+            <span class="letter-date">${escapeHtml(formatDate(item.date))}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSingle() {
+      const card = document.getElementById('singleCard');
+      const counter = document.getElementById('singleCounter');
+      if (!card || allLetters.length === 0) return;
+      const item = allLetters[singleIndex];
+      card.innerHTML = `
+        <span class="letter-quote-mark" style="margin: 0 auto;" aria-hidden="true">“</span>
+        <p class="letter-body">${escapeHtml(item.message)}</p>
+        <div>
+          <strong class="letter-author" style="font-size: 0.95rem; display: block;">${escapeHtml(item.name)}</strong>
+          <span class="letter-date">${escapeHtml(formatDate(item.date))}</span>
+        </div>
+      `;
+      if (counter) counter.textContent = `${singleIndex + 1} / ${allLetters.length}`;
+    }
+
+    function setReadingMode(mode) {
+      const isSingle = mode === 'single';
+      document.getElementById('lettersGrid').hidden = isSingle;
+      document.getElementById('singleStage').hidden = !isSingle;
+      document.getElementById('btnViewGrid').classList.toggle('is-active', !isSingle);
+      document.getElementById('btnViewSingle').classList.toggle('is-active', isSingle);
+      if (isSingle) renderSingle();
+    }
+
+    function stepSingle(delta) {
+      if (allLetters.length === 0) return;
+      singleIndex = (singleIndex + delta + allLetters.length) % allLetters.length;
+      renderSingle();
+    }
+
+    /* ==================== MODO HOMENAGEM (CINEMA) ==================== */
+    function buildCinemaSlides() {
+      const slides = [
+        {
+          type: 'intro',
+          kicker: '19 · Dezembro · 2026',
+          quote: 'Mayara · 35 anos de muita Gratidão',
+          author: 'As palavras de quem ama estar na sua vida',
+          duration: 5000
+        }
+      ];
+
+      allLetters.forEach((item, idx) => {
+        const len = String(item.message || '').length;
+        const duration = Math.min(12000, Math.max(6500, 4800 + len * 35));
+        slides.push({
+          type: 'letter',
+          kicker: `Recado ${idx + 1} de ${allLetters.length}`,
+          quote: `“${item.message}”`,
+          author: `— ${item.name}`,
+          duration
+        });
+      });
+
+      slides.push({
+        type: 'outro',
+        kicker: 'Feliz Novo Ciclo',
+        quote: 'Que os seus 35 anos sejam leves, luminosos e cercados de quem te ama.',
+        author: 'Com todo amor, sua família e amigos ✦',
+        duration: 7500
+      });
+
+      return slides;
+    }
+
+    function renderCinemaSlide() {
+      const stage = document.getElementById('cinemaStage');
+      const bar = document.getElementById('cinemaProgress');
+      const slide = cinemaSlides[cinemaIndex];
+      if (!stage || !slide) return;
+
+      stage.style.animation = 'none';
+      void stage.offsetWidth;
+      stage.style.animation = 'cinemaFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) both';
+
+      const photoHtml = (slide.type === 'intro' || slide.type === 'outro')
+        ? `<img src="assets/629edd0f-3f26-42e1-be33-ea6aa527a34a.jpg" alt="Mayara" class="cinema-photo" />`
+        : '';
+
+      stage.innerHTML = `
+        ${photoHtml}
+        <span class="cinema-kicker">${escapeHtml(slide.kicker)}</span>
+        <p class="cinema-quote">${escapeHtml(slide.quote)}</p>
+        <p class="cinema-author">${escapeHtml(slide.author)}</p>
+      `;
+
+      const pct = ((cinemaIndex + 1) / cinemaSlides.length) * 100;
+      if (bar) bar.style.width = `${pct}%`;
+
+      clearTimeout(cinemaTimer);
+      if (!cinemaPaused) {
+        cinemaTimer = setTimeout(() => {
+          if (cinemaIndex < cinemaSlides.length - 1) {
+            cinemaIndex++;
+            renderCinemaSlide();
+          } else {
+            cinemaPaused = true;
+            document.getElementById('cinemaPauseBtn').textContent = 'Assistir de novo';
+          }
+        }, slide.duration);
+      }
+    }
+
+    function openCinema() {
+      cinemaSlides = buildCinemaSlides();
+      cinemaIndex = 0;
+      cinemaPaused = false;
+      document.getElementById('cinemaPauseBtn').textContent = 'Pausar';
+      const ov = document.getElementById('cinemaOverlay');
+      ov.classList.add('is-active');
+      ov.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (bgAudio && bgAudio.paused) playAudioSmooth();
+      renderCinemaSlide();
+    }
+
+    function closeCinema() {
+      clearTimeout(cinemaTimer);
+      const ov = document.getElementById('cinemaOverlay');
+      ov.classList.remove('is-active');
+      ov.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function stepCinema(delta) {
+      if (cinemaSlides.length === 0) return;
+      cinemaIndex = (cinemaIndex + delta + cinemaSlides.length) % cinemaSlides.length;
+      renderCinemaSlide();
+    }
+
+    function toggleCinemaPause() {
+      const btn = document.getElementById('cinemaPauseBtn');
+      if (cinemaIndex === cinemaSlides.length - 1 && cinemaPaused) {
+        cinemaIndex = 0;
+        cinemaPaused = false;
+        btn.textContent = 'Pausar';
+        renderCinemaSlide();
+        return;
+      }
+      cinemaPaused = !cinemaPaused;
+      btn.textContent = cinemaPaused ? 'Continuar' : 'Pausar';
+      if (cinemaPaused) clearTimeout(cinemaTimer);
+      else renderCinemaSlide();
+    }
+
+    document.getElementById('startCinemaBtn').addEventListener('click', openCinema);
+    document.getElementById('closeCinemaBtn').addEventListener('click', closeCinema);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCinema();
+    });
+
+    loadLetters();
+  </script>
+</body>
+</html>
