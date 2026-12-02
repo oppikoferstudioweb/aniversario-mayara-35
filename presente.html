@@ -43,6 +43,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
@@ -86,9 +87,9 @@
       pointer-events: none;
     }
     .cover-ring {
-      width: 112px;
-      height: 112px;
-      margin-bottom: 1.75rem;
+      width: 118px;
+      height: 118px;
+      margin-bottom: 1.5rem;
       position: relative;
       display: flex;
       align-items: center;
@@ -98,12 +99,45 @@
       width: 100%;
       height: 100%;
     }
+    .monogram-ring {
+      fill: none;
+      stroke: #E3CFA9;
+      stroke-width: 1.4;
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: drawRing 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .monogram-letter {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      fill: #F7F4EE;
+      opacity: 0;
+      animation: fadeUpSimple 0.65s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .monogram-number {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      fill: #E3CFA9;
+      opacity: 0;
+      animation: fadeUpSimple 0.65s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawRing {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeUpSimple {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .cover-eyebrow {
       font-size: 0.72rem;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: #D7C29E;
       margin-bottom: 0.85rem;
+      opacity: 0;
+      animation: fadeUpSimple 0.65s 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .cover-title {
       font-family: var(--serif);
@@ -112,6 +146,8 @@
       line-height: 1.12;
       max-width: 16ch;
       margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUpSimple 0.7s 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .cover-title em {
       font-style: italic;
@@ -121,8 +157,10 @@
       font-size: 0.9rem;
       color: rgba(247, 244, 238, 0.78);
       max-width: 34ch;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2.1rem;
       font-weight: 300;
+      opacity: 0;
+      animation: fadeUpSimple 0.7s 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .btn-open-gift {
       display: inline-flex;
@@ -140,6 +178,8 @@
       cursor: pointer;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, background 0.25s ease;
+      opacity: 0;
+      animation: fadeUpSimple 0.7s 1.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .btn-open-gift:hover { transform: translateY(-2px); background: #FFFFFF; }
     .btn-open-gift:active { transform: scale(0.97); }
@@ -147,6 +187,8 @@
       margin-top: 1.15rem;
       font-size: 0.74rem;
       color: rgba(247, 244, 238, 0.55);
+      opacity: 0;
+      animation: fadeUpSimple 0.65s 1.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* ==================== LAYOUT PRINCIPAL ==================== */
@@ -671,9 +713,9 @@
   <div class="gift-cover" id="giftCover">
     <div class="cover-ring" aria-hidden="true">
       <svg viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="54" fill="none" stroke="#E3CFA9" stroke-opacity="0.55" stroke-width="1.2" />
-        <text x="60" y="55" text-anchor="middle" fill="#F7F4EE" font-family="Cormorant Garamond, Georgia, serif" font-size="34">M</text>
-        <text x="60" y="79" text-anchor="middle" fill="#E3CFA9" font-family="Plus Jakarta Sans, sans-serif" font-size="13" letter-spacing="3">35 ANOS</text>
+        <circle cx="60" cy="60" r="54" class="monogram-ring" />
+        <text x="60" y="56" text-anchor="middle" class="monogram-letter">M</text>
+        <text x="60" y="79" text-anchor="middle" class="monogram-number">35</text>
       </svg>
     </div>
     <span class="cover-eyebrow">19 · Dezembro · 2026</span>
@@ -723,13 +765,13 @@
       <div class="container">
         <div class="dedication-card">
           <span class="eyebrow"><span class="eyebrow-dot"></span> Para você guardar sempre</span>
-          <h2 class="dedication-title">Todo mundo guardou um segredo para hoje.</h2>
+          <h2 class="dedication-title">Um carinho guardado especialmente para você.</h2>
           <div class="dedication-text">
             <p>
-              Você sabia que íamos comemorar, mas não imaginava o quanto cada pessoa dessa mesa preparou essa noite com carinho — e deixou aqui um pedacinho do que sente por você.
+              Você sabia que íamos celebrar o seu novo ciclo, mas não imaginava que tanta gente querida guardou um segredo para deixar aqui um pedacinho do que sente por você.
             </p>
             <p>
-              Sempre que quiser lembrar o quanto é amada, abra esta página e releia essas palavras. Feliz 35 anos, meu amor!
+              Antes mesmo de começarmos a comemorar, quis que você pudesse ler cada uma dessas palavras com calma — e guardar esta página para sempre lembrar o quanto é amada. Feliz 35 anos, meu amor!
             </p>
           </div>
           <div class="dedication-sign">Com todo carinho, Wallace</div>
@@ -786,10 +828,13 @@
 
     <div class="cinema-stage" id="cinemaStage"></div>
 
-    <div class="cinema-controls">
-      <button type="button" class="cinema-btn" onclick="stepCinema(-1)">← Anterior</button>
-      <button type="button" class="cinema-btn" id="cinemaPauseBtn" onclick="toggleCinemaPause()">Pausar</button>
-      <button type="button" class="cinema-btn" onclick="stepCinema(1)">Próxima →</button>
+    <div class="cinema-controls" style="flex-direction: column; gap: 0.65rem;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+        <button type="button" class="cinema-btn" onclick="stepCinema(-1)">← Anterior</button>
+        <button type="button" class="cinema-btn" id="cinemaPauseBtn" onclick="toggleCinemaPause()">Pausar</button>
+        <button type="button" class="cinema-btn" onclick="stepCinema(1)">Próxima →</button>
+      </div>
+      <span style="font-size: 0.7rem; color: rgba(247, 244, 238, 0.45); letter-spacing: 0.04em;">Deslize ou toque nas laterais para navegar</span>
     </div>
   </div>
 
@@ -1063,8 +1108,70 @@
     document.getElementById('startCinemaBtn').addEventListener('click', openCinema);
     document.getElementById('closeCinemaBtn').addEventListener('click', closeCinema);
     window.addEventListener('keydown', (e) => {
+      const isCinemaOpen = document.getElementById('cinemaOverlay').classList.contains('is-active');
+      if (!isCinemaOpen) return;
       if (e.key === 'Escape') closeCinema();
+      else if (e.key === 'ArrowRight') stepCinema(1);
+      else if (e.key === 'ArrowLeft') stepCinema(-1);
     });
+
+    /* ==================== GESTOS MOBILE (SWIPE + TOQUE ESTILO STORIES) ==================== */
+    (function setupTouchGestures() {
+      // 1. Modo Homenagem (Cinema): swipe horizontal + toque nas laterais
+      const cinemaEl = document.getElementById('cinemaOverlay');
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let swiped = false;
+
+      if (cinemaEl) {
+        cinemaEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          swiped = false;
+        }, { passive: true });
+
+        cinemaEl.addEventListener('touchend', (e) => {
+          if (!cinemaEl.classList.contains('is-active') || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            swiped = true;
+            stepCinema(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+
+        cinemaEl.addEventListener('click', (e) => {
+          if (swiped) { swiped = false; return; }
+          if (e.target.closest('button')) return;
+          const x = e.clientX;
+          const w = window.innerWidth;
+          if (x < w * 0.34) stepCinema(-1);
+          else if (x > w * 0.66) stepCinema(1);
+        });
+      }
+
+      // 2. Modo "Uma por vez": swipe horizontal direto no cartão
+      const singleCard = document.getElementById('singleCard');
+      let sStartX = 0;
+      let sStartY = 0;
+      if (singleCard) {
+        singleCard.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          sStartX = e.touches[0].clientX;
+          sStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        singleCard.addEventListener('touchend', (e) => {
+          if (e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - sStartX;
+          const dy = e.changedTouches[0].clientY - sStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            stepSingle(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+    })();
 
     loadLetters();
   </script>
