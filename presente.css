@@ -1,0 +1,602 @@
+/* ==========================================================================
+   CÁPSULA DE CARTAS INTERATIVA — MAYARA · 35
+   ========================================================================== */
+
+body.gift-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 210;
+}
+
+/* ==================== 1. ABERTURA UNIFICADA DO PRESENTE ==================== */
+.envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--bg-linen);
+  background: radial-gradient(circle at 22% 18%, rgba(199, 169, 123, 0.2), transparent 48%),
+              radial-gradient(circle at 82% 84%, rgba(185, 116, 99, 0.16), transparent 52%),
+              var(--green-deep);
+  transition: opacity 0.85s var(--ease-editorial), transform 0.9s var(--ease-editorial), visibility 0.9s;
+}
+
+.envelope-intro.is-opened {
+  opacity: 0;
+  transform: translateY(-20px) scale(1.03);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.gate-waves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.env-center {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+  width: 100%;
+  padding: 44px 28px;
+  border-radius: var(--radius-lg);
+  background: rgba(252, 251, 248, 0.05);
+  border: 1px solid rgba(199, 169, 123, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 32px 72px -22px rgba(0, 0, 0, 0.48);
+  text-align: center;
+}
+
+.gate-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 169, 123, 0.45);
+  background: rgba(247, 244, 238, 0.07);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--champagne);
+  margin-bottom: 20px;
+}
+
+.gate-dot {
+  color: var(--terracotta);
+}
+
+.gate-kicker {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 10px;
+}
+
+.gate-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 8vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.gate-title em {
+  font-style: italic;
+  color: var(--champagne);
+}
+
+.gate-text {
+  font-size: 0.96rem;
+  color: rgba(247, 244, 238, 0.82);
+  margin-bottom: 32px;
+}
+
+/* Botão-selo elegante abaixo do texto */
+.wax-seal-btn {
+  position: relative;
+  min-height: 52px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 244, 238, 0.3);
+  background: linear-gradient(135deg, #CE8674, var(--terracotta));
+  color: var(--bg-linen);
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.55);
+}
+
+.wax-seal-btn:active {
+  transform: scale(0.97);
+}
+
+.wax-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 169, 123, 0.55);
+  animation: waxPulse 2.4s ease-out infinite;
+}
+
+@keyframes waxPulse {
+  0% { transform: scale(0.98); opacity: 0.7; }
+  100% { transform: scale(1.12, 1.32); opacity: 0; }
+}
+
+.wax-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wax-cta {
+  font-size: 0.84rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--bg-linen);
+}
+
+/* ==================== 2. CAPA CENTRALIZADA + CARTA DO WALLACE ==================== */
+.gift-main[hidden] {
+  display: none;
+}
+
+.keepsake-hero {
+  padding: 54px 0 42px;
+  background: radial-gradient(circle at 50% 0%, rgba(199, 169, 123, 0.18), transparent 60%);
+}
+
+.keepsake-hero-inner {
+  max-width: 760px;
+  text-align: center;
+}
+
+.keepsake-portrait-ring {
+  width: 158px;
+  height: 158px;
+  margin: 0 auto 24px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--champagne);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-float);
+}
+
+.keepsake-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.keepsake-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--green-deep);
+  margin-bottom: 30px;
+}
+
+.wallace-letter {
+  text-align: left;
+  padding: clamp(26px, 4.5vw, 42px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid rgba(199, 169, 123, 0.55);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wallace-letter-badge {
+  align-self: flex-start;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wallace-letter p {
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+}
+
+.wallace-sign {
+  padding-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--green-deep);
+}
+
+/* ==================== 3. GRADE DE ENVELOPES LACRADOS ==================== */
+.envelopes-section {
+  padding: 28px 0 88px;
+}
+
+.envelopes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.envelopes-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 12px;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-track {
+  width: 170px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(38, 59, 48, 0.12);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--terracotta), var(--champagne));
+  transition: width 0.45s var(--ease-editorial);
+}
+
+.progress-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--green-sage);
+}
+
+.envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+/* Card Envelope Lacrado */
+.envelope-card {
+  position: relative;
+  padding: 28px 22px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid rgba(199, 169, 123, 0.5);
+  box-shadow: 0 14px 32px -18px rgba(38, 59, 48, 0.2);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.3s var(--ease-editorial), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.envelope-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(165deg, rgba(239, 234, 224, 0.9) 49%, transparent 50%),
+              linear-gradient(195deg, rgba(239, 234, 224, 0.9) 49%, transparent 50%);
+  border-bottom: 1px solid rgba(199, 169, 123, 0.25);
+  pointer-events: none;
+}
+
+.envelope-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--terracotta);
+}
+
+.env-wax-dot {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #CE8674, var(--terracotta));
+  color: var(--bg-linen);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(185, 116, 99, 0.55);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.envelope-card.is-read .env-wax-dot {
+  background: var(--green-sage);
+  box-shadow: none;
+}
+
+.env-sender {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  line-height: 1.2;
+}
+
+.env-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.envelope-card.is-read .env-status {
+  color: var(--green-sage);
+}
+
+/* Quando "Abrir todas de uma vez" estiver ativo */
+.envelope-card.is-expanded {
+  text-align: left;
+  align-items: stretch;
+  cursor: default;
+}
+
+.envelope-card.is-expanded::before {
+  display: none;
+}
+
+.env-expanded-msg {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* ==================== 4. MODAL DA CARTA ABERTA ==================== */
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.letter-modal[hidden] {
+  display: none;
+}
+
+.letter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 35, 31, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.letter-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  max-height: 88svh;
+  overflow-y: auto;
+  padding: clamp(26px, 5vw, 42px);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1.5px solid rgba(199, 169, 123, 0.65);
+  box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.45);
+  animation: sheetReveal 0.38s var(--ease-editorial);
+}
+
+@keyframes sheetReveal {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-linen);
+  color: var(--green-deep);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.letter-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 44px;
+  margin-bottom: 18px;
+}
+
+.letter-badge-date {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bg-linen);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--green-sage);
+}
+
+.letter-wax-mini {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--champagne);
+  font-weight: 600;
+}
+
+.letter-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 0.6;
+  color: var(--champagne);
+  margin-bottom: 8px;
+}
+
+.letter-sheet-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.36rem, 3.2vw, 1.72rem);
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--ink);
+  white-space: pre-line;
+  margin-bottom: 28px;
+}
+
+.letter-sheet-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.letter-from-label {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.letter-from-name {
+  font-size: 1.04rem;
+  color: var(--green-deep);
+}
+
+.letter-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-heart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 116, 99, 0.35);
+  background: var(--bg-linen);
+  color: var(--terracotta);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn-heart.is-loved {
+  background: var(--terracotta);
+  color: var(--bg-linen);
+  border-color: var(--terracotta);
+  transform: scale(1.05);
+}
+
+.btn-next-letter {
+  padding: 11px 20px;
+}
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .envelope-intro, .envelopes-toolbar, .letter-modal, .music-pill, .sparkle-canvas, .paper-grain, .gift-footer {
+    display: none !important;
+  }
+  .gift-main[hidden] {
+    display: block !important;
+  }
+  .keepsake-hero {
+    padding: 0 0 20px !important;
+    background: none !important;
+  }
+  .keepsake-portrait-ring {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 14px;
+    box-shadow: none;
+  }
+  .wallace-letter {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    margin-bottom: 18px;
+  }
+  .envelopes-section {
+    padding: 0 !important;
+  }
+  .envelopes-grid {
+    display: block !important;
+  }
+  .envelope-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 14px !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(199, 169, 123, 0.7) !important;
+  }
+}
