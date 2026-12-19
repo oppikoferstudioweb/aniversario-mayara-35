@@ -13,13 +13,13 @@
   <meta property="og:url" content="https://mayara35.vercel.app/presente" />
   <meta property="og:title" content="Para você, Mayara · 35 Anos" />
   <meta property="og:description" content="Uma cápsula especial com o carinho e as cartas de quem ama você. Toque para abrir o seu presente." />
-  <meta property="og:image" content="https://mayara35.vercel.app/assets/og-presente.png" />
+  <meta property="og:image" content="https://mayara35.vercel.app/assets/og-presente.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Para você, Mayara · 35 anos — Toque para abrir seu presente" />
   <meta property="og:locale" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://mayara35.vercel.app/assets/og-presente.png" />
+  <meta name="twitter:image" content="https://mayara35.vercel.app/assets/og-presente.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23263B30'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23F7F4EE' font-family='Georgia, serif' font-size='26' font-style='italic'%3EM35%3C/text%3E%3C/svg%3E" />
 
@@ -55,6 +55,11 @@
         Reunimos cartas secretas das pessoas que fazem parte da sua história.
       </p>
 
+      <div class="gate-count-pill" id="gateCountPill" aria-live="polite">
+        <span class="gate-count-dot" aria-hidden="true"></span>
+        <span id="gateCountText">Preparando suas cartas...</span>
+      </div>
+
       <button type="button" class="wax-seal-btn" id="openGiftBtn" aria-label="Abrir meu presente">
         <span class="wax-pulse" aria-hidden="true"></span>
         <span class="wax-inner">
@@ -66,13 +71,15 @@
 
   <!-- ==================== 2. EXPERIÊNCIA PRINCIPAL ==================== -->
   <main class="gift-main" id="giftMain" hidden>
-    <!-- Cabeçalho Cinematográfico Centralizado (diferente do convite) -->
+    <!-- Cabeçalho Cinematográfico Centralizado -->
     <section class="keepsake-hero">
       <div class="container keepsake-hero-inner">
         <div class="keepsake-portrait-ring">
           <img
             src="/assets/629edd0f-3f26-42e1-be33-ea6aa527a34a.jpg"
             alt="Mayara"
+            width="158"
+            height="158"
             class="keepsake-img"
           />
         </div>
@@ -102,18 +109,170 @@
             <span class="section-eyebrow">Suas Cartas Secretas</span>
             <h3 class="envelopes-title" id="envelopesTitle">Toque em cada envelope para abrir</h3>
             <div class="progress-bar-wrap">
-              <div class="progress-track">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
                 <div class="progress-fill" id="progressFill" style="width: 0%"></div>
               </div>
-              <span class="progress-label" id="progressLabel">0 de 0 abertas</span>
+              <span class="progress-label" id="progressLabel">Carregando cartas...</span>
             </div>
+          </div>
+
+          <div class="envelopes-actions" id="envelopesActions">
+            <button type="button" class="tool-btn tool-btn-cinema" id="cinemaModeBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>Modo Cinema</span>
+            </button>
+            <button type="button" class="tool-btn" id="surpriseLetterBtn" disabled>
+              <span aria-hidden="true">✦</span>
+              <span>Me surpreenda</span>
+            </button>
+            <button type="button" class="tool-btn" id="toggleExpandBtn" aria-pressed="false" disabled>
+              <span id="toggleExpandLabel">Ler todas abertas</span>
+            </button>
           </div>
         </div>
 
+        <!-- Filtros & Busca -->
+        <div class="filter-bar" id="filterBar" hidden>
+          <div class="filter-chips" role="tablist" aria-label="Filtrar cartas">
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">
+              Todas <span class="chip-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="unread" role="tab" aria-selected="false">
+              Não abertas <span class="chip-count" id="countUnread">0</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="loved" role="tab" aria-selected="false">
+              ♥ Favoritas <span class="chip-count" id="countLoved">0</span>
+            </button>
+          </div>
+
+          <div class="search-wrap" id="searchWrap" hidden>
+            <input
+              type="search"
+              id="letterSearchInput"
+              class="search-input"
+              placeholder="Buscar por nome..."
+              aria-label="Buscar carta por nome"
+            />
+          </div>
+        </div>
+
+        <!-- Aviso discreto de modo offline / recarregar -->
+        <div class="sync-notice" id="syncNotice" hidden>
+          <span id="syncNoticeText">Não foi possível atualizar as cartas agora.</span>
+          <button type="button" class="sync-retry-btn" id="retryLoadBtn">Tentar novamente</button>
+        </div>
+
         <!-- Grade de Envelopes Lacrados (ou Cartas Abertas) -->
-        <div class="envelopes-grid" id="envelopesGrid">
+        <div class="envelopes-grid" id="envelopesGrid" aria-live="polite">
           <!-- Renderizado via presente.js -->
         </div>
+
+        <!-- ==================== 3. SURPRESA FINAL DESBLOQUEÁVEL (100%) ==================== -->
+        <section class="bonus-section" id="bonusSection" aria-label="Surpresa final desbloqueável" hidden>
+          <!-- Estado Bloqueado -->
+          <div class="bonus-locked-card" id="bonusLockedCard">
+            <div class="bonus-lock-seal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </div>
+            <span class="section-eyebrow">Surpresa Secreta · 100%</span>
+            <h3 class="bonus-locked-title">Uma última lembrança espera por você</h3>
+            <p class="bonus-locked-text" id="bonusRemainingText">
+              Abra todos os envelopes acima para desbloquear um presente especial do Wallace.
+            </p>
+            <div class="bonus-mini-progress">
+              <div class="bonus-mini-fill" id="bonusMiniFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Estado Desbloqueado -->
+          <article class="bonus-unlocked-card" id="bonusUnlockedCard" hidden>
+            <div class="bonus-unlocked-header">
+              <span class="bonus-unlocked-pill">✦ Surpresa Desbloqueada · 100% das Cartas</span>
+              <h3 class="bonus-unlocked-title" id="bonusTitle">Você leu todo o carinho preparado para os seus 35 anos</h3>
+              <p class="bonus-stats" id="bonusStats"></p>
+            </div>
+
+            <div class="bonus-content-grid">
+              <figure class="bonus-photo-frame">
+                <div class="bonus-photo-inner">
+                  <img
+                    id="bonusPhotoImg"
+                    src="/assets/mayara-brinde.jpg"
+                    alt="Mayara brindando aos seus 35 anos"
+                    loading="lazy"
+                    class="bonus-photo"
+                  />
+                </div>
+                <figcaption class="bonus-photo-caption" id="bonusPhotoCaption">Um brinde a você, meu amor</figcaption>
+              </figure>
+
+              <div class="bonus-letter-body">
+                <div class="wallace-letter-badge" id="bonusBadge">Presente Especial · Wallace</div>
+                <div class="bonus-paragraphs" id="bonusParagraphs"></div>
+
+                <!-- Vale-Presente Estilo Raspadinha -->
+                <div class="voucher-wrap" id="voucherWrap">
+                  <div class="voucher-card" id="voucherCard">
+                    <div class="voucher-card-inner">
+                      <div class="voucher-top-row">
+                        <span class="voucher-kicker" id="voucherKicker">Vale-Presente Exclusivo</span>
+                        <span class="voucher-monogram" aria-hidden="true">M · 35</span>
+                      </div>
+                      <h4 class="voucher-title" id="voucherTitle">Massagem Corporal Completa</h4>
+                      <p class="voucher-subtitle" id="voucherSubtitle">
+                        Feita com todo carinho por mim, no dia e horário que você escolher.
+                      </p>
+                      <div class="voucher-meta">
+                        <span><strong>Para:</strong> Mayara</span>
+                        <span><strong>De:</strong> Wallace Oppikofer</span>
+                        <span><strong>Validade:</strong> Para sempre</span>
+                      </div>
+                    </div>
+
+                    <!-- Película Dourada Raspável -->
+                    <canvas
+                      id="scratchCanvas"
+                      class="scratch-canvas"
+                      aria-label="Área de raspadinha: passe o dedo para revelar seu presente"
+                    ></canvas>
+                  </div>
+
+                  <div class="scratch-helper" id="scratchHelper">
+                    <span>Passe o dedo sobre o cartão dourado para revelar</span>
+                    <button type="button" class="scratch-reveal-link" id="revealVoucherBtn">
+                      ou toque aqui para revelar
+                    </button>
+                  </div>
+
+                  <div class="voucher-actions" id="voucherActions" hidden>
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary"
+                      id="redeemWhatsappBtn"
+                    >
+                      Resgatar no WhatsApp
+                    </a>
+                    <button type="button" class="btn btn-ghost" id="saveVoucherImgBtn">
+                      <span id="saveVoucherImgLabel">Salvar vale-presente</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bonus-actions">
+                  <button type="button" class="tool-btn" id="replayCinemaFromBonusBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Assistir homenagem completa</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
       </div>
     </section>
 
@@ -123,49 +282,125 @@
           <span class="footer-monogram">Mayara · 35</span>
           <p>Feliz aniversário! Que esse novo ciclo seja tão especial quanto você.</p>
         </div>
-        <button type="button" class="btn btn-whatsapp" id="saveGiftPdfBtn">
+        <button type="button" class="btn btn-keepsake" id="saveGiftPdfBtn">
           <span>Guardar cartas em PDF</span>
         </button>
       </div>
     </footer>
   </main>
 
-  <!-- Modal Interativo de Carta Aberta -->
+  <!-- ==================== 4. MODAL INTERATIVO DE CARTA ABERTA ==================== -->
   <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalAuthor" hidden>
     <div class="letter-backdrop" id="letterBackdrop"></div>
-    <div class="letter-sheet">
+    <div class="letter-sheet" id="letterSheet" tabindex="-1">
       <button type="button" class="letter-close" id="closeModalBtn" aria-label="Fechar carta">×</button>
       <div class="letter-sheet-top">
-        <span class="letter-badge-date" id="modalDate">19/12</span>
+        <div class="letter-top-meta">
+          <span class="letter-badge-date" id="modalDate">23/12</span>
+          <span class="letter-counter" id="modalCounter">Carta 1 de 1</span>
+        </div>
         <span class="letter-wax-mini" aria-hidden="true">M · 35</span>
       </div>
-      <div class="letter-sheet-body">
+
+      <div class="letter-sheet-body" id="letterSheetBody">
         <div class="letter-quote-mark" aria-hidden="true">“</div>
         <p class="letter-sheet-text" id="modalMessage"></p>
       </div>
+
       <div class="letter-sheet-footer">
-        <div>
+        <div class="letter-sender-block">
           <span class="letter-from-label">Com carinho,</span>
           <strong class="letter-from-name" id="modalAuthor"></strong>
         </div>
-        <div class="letter-sheet-actions">
-          <button type="button" class="btn-heart" id="heartBtn" aria-label="Amei essa mensagem">
-            <span class="heart-icon">♥</span>
+
+        <div class="letter-reactions-row">
+          <button type="button" class="btn-heart" id="heartBtn" aria-label="Amei essa mensagem" aria-pressed="false">
+            <span class="heart-icon" aria-hidden="true">♥</span>
             <span id="heartText">Amei</span>
           </button>
-          <button type="button" class="btn btn-primary btn-next-letter" id="nextModalBtn">
+          <button type="button" class="btn-share-card" id="saveCardImgBtn" aria-label="Salvar carta como imagem">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="saveCardImgLabel">Salvar imagem</span>
+          </button>
+        </div>
+
+        <div class="letter-nav-row">
+          <button type="button" class="btn btn-ghost btn-nav-letter" id="prevModalBtn">
+            ← Anterior
+          </button>
+          <button type="button" class="btn btn-primary btn-nav-letter" id="nextModalBtn">
             Próxima carta →
+          </button>
+        </div>
+        <p class="swipe-hint" id="swipeHint">Deslize para o lado para trocar de carta</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODO CINEMA / HOMENAGEM (STORIES) ==================== -->
+  <div class="cinema-modal" id="cinemaModal" role="dialog" aria-modal="true" aria-label="Modo Cinema — Homenagem de 35 anos" hidden>
+    <div class="cinema-bg-glow" aria-hidden="true"></div>
+
+    <div class="cinema-top">
+      <div class="cinema-progress-bars" id="cinemaProgressBars" aria-hidden="true"></div>
+      <div class="cinema-header-row">
+        <div class="cinema-brand">
+          <span class="cinema-monogram">M · 35</span>
+          <span class="cinema-step" id="cinemaStep">1 / 1</span>
+        </div>
+        <div class="cinema-top-actions">
+          <button type="button" class="cinema-icon-btn" id="cinemaPauseBtn" aria-label="Pausar apresentação">
+            Pausar
+          </button>
+          <button type="button" class="cinema-icon-btn cinema-close-btn" id="cinemaCloseBtn" aria-label="Fechar Modo Cinema">
+            ×
           </button>
         </div>
       </div>
     </div>
+
+    <div class="cinema-stage" id="cinemaStage">
+      <button type="button" class="cinema-tap-zone cinema-tap-prev" id="cinemaPrevZone" aria-label="Carta anterior"></button>
+      <div class="cinema-card" id="cinemaCard">
+        <span class="cinema-eyebrow" id="cinemaDate">Com carinho</span>
+        <div class="cinema-quote-mark" aria-hidden="true">“</div>
+        <p class="cinema-message" id="cinemaMessage"></p>
+        <div class="cinema-author-wrap">
+          <span class="cinema-line" aria-hidden="true"></span>
+          <strong class="cinema-author" id="cinemaAuthor"></strong>
+          <span class="cinema-line" aria-hidden="true"></span>
+        </div>
+      </div>
+      <button type="button" class="cinema-tap-zone cinema-tap-next" id="cinemaNextZone" aria-label="Próxima carta"></button>
+    </div>
+
+    <div class="cinema-footer">
+      <button type="button" class="cinema-heart-btn" id="cinemaHeartBtn" aria-pressed="false">
+        <span aria-hidden="true">♥</span>
+        <span id="cinemaHeartText">Amei</span>
+      </button>
+      <span class="cinema-hint">Toque nas laterais ou deslize · Segure para pausar</span>
+    </div>
   </div>
+
+  <!-- Banner de retorno do modo impressão (fallback mobile) -->
+  <div class="print-return-bar" id="printReturnBar" hidden>
+    <span>Modo impressão ativo</span>
+    <button type="button" class="btn btn-primary btn-sm" id="exitPrintModeBtn">Voltar aos envelopes</button>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="giftToast" role="status" aria-live="polite"></div>
 
   <!-- Música Viva la Vida -->
   <audio id="bgAudio" preload="metadata" loop>
     <source src="/assets/viva-la-vida.mp3" type="audio/mpeg" />
   </audio>
-  <button type="button" class="music-pill" id="musicPill" aria-label="Tocar ou pausar música Viva la Vida" aria-pressed="false" hidden>
+  <button type="button" class="music-pill gift-music-pill" id="musicPill" aria-label="Tocar ou pausar música Viva la Vida" aria-pressed="false" hidden>
     <span class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </span>
